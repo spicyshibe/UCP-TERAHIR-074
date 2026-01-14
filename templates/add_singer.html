@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Penyanyi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Tambah Penyanyi</h1>
+
+        <form method="post" class="form">
+            <label>Nama Penyanyi:</label>
+            <input type="text" name="nama_penyanyi" required>
+
+            <label>Genre Musik:</label>
+            <input type="text" name="Genre_Musik" required>
+
+            <div class="form-actions">
+                <button type="submit" class="btn primary">Simpan</button>
+                <a href="{{ url_for('index') }}">
+                    <button type="button" class="btn">Kembali</button>
+                </a>
+            </div>
+        </form>
+    </div>
+</div class="container">
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Lagu Dan Penyanyi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Daftar Lagu</h1>
+        
+        <form action="{{ url_for('search') }}" method="GET">
+            <input type="text" name="keyword" placeholder="Cari judul atau penulis...">
+            <button type="submit" class="btn primary">Cari</button>
+        </form>
+
+        <div class="actions">
+            <a href="{{ url_for('add_song') }}">
+                <button class="btn primary">+ Tambah Lagu</button>
+            </a>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('add_singer') }}">
+                <button class="btn primary">+ Tambah Penyanyi</button>
+            </a>
+        </div>
+
+        <br>
+
+        <div class="card-list">
+            {% for a in lagu  %}
+            {% for b in penyanyi %}
+            <div class="card-song">
+                <h3>{{ a.judul }}</h3>
+                <p><strong>Penulis</strong> {{ a.tanggal_rilis }}</p>
+
+                <div class="card-actions">
+                    <a href="{{ url_for('edit', id=b.id) }}">
+                        <button class="btn">Edit</button>
+                    </a>
+                    <a href="{{ url_for('delete', id=b.id) }}">
+                        <button class="btn danger">Hapus</button>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-sing">
+                <h3>{{ b.Nama_Penyanyi}}</h3>
+                <p><strong>Genre Musik</strong> {{ b.Genre_Musik }}</p>
+                <div class="card-actions">
+                    <a href="{{ url_for('edit', id=b.id) }}">
+                        <button class="btn">Edit</button>
+                    </a>
+                    <a href="{{ url_for('delete', id=b.id) }}">
+                        <button class="btn danger">Hapus</button>
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <p class="empty">Belum ada buku 📘</p>
+            {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
